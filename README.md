@@ -24,7 +24,11 @@ gh skill install veniameen/gotipe-skills gotipe --agent codex --scope project
 
 For GitHub Copilot or Cursor, replace `codex` with `github-copilot` or `cursor`.
 These targets share `.agents/skills/gotipe` at project scope. Install once.
-To pin a revision, use `gotipe@COMMIT_SHA` in both commands with the full SHA you reviewed.
+To keep a reviewed revision across skill updates, preview `gotipe@COMMIT_SHA`,
+then use `gotipe --pin COMMIT_SHA` in the install command. Replace `COMMIT_SHA` with
+the full commit ID. With GitHub CLI 2.107.0, installing `gotipe@COMMIT_SHA` selects
+that version but leaves the skill unpinned. Check the result with
+`gh skill list --agent codex --scope project --json skillName,version,pinned`.
 
 ## Ask for a small test
 
