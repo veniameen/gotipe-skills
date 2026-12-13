@@ -49,9 +49,18 @@ especially when editing [Pandoc markup](https://gotipe.com/docs/conversion/markd
 The skill installs instructions. The headless core and framework adapters use the MIT
 license. The ready-made React UI and themes have a [commercial license](https://gotipe.com/docs/resources/licensing/).
 
+## Try a React project
+
+Ask the agent to compare the two notes in the [React and Vite project](https://gotipe.com/docs/frameworks/react/#run-a-react-markdown-editor-in-vite).
+The project includes a lockfile and uses the MIT adapter. After switching notes, check
+that both YAML titles and the different line endings survived. Reloading resets both notes.
+
 ## Source
 
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/d7d4a76134bda3d148d1528f27d050a14c3f8c81/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/d7d4a76134bda3d148d1528f27d050a14c3f8c81/LICENSE-MIT).
+
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/387cb9bce5e9242bc05690de2024646ffacf09c9/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/d7d4a76134bda3d148d1528f27d050a14c3f8c81/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
