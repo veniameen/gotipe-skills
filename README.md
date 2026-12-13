@@ -1,0 +1,53 @@
+# GoTipe integration skill
+
+Give your coding agent the [GoTipe](https://github.com/veniameen/gotipe) package names,
+configuration examples and checks for a first edit. Use it when your app stores Markdown
+or needs a block editor in React, Vue 3, Svelte or Solid.
+
+## Try it in an existing project
+
+From the root of your application, preview the instructions with
+[GitHub CLI](https://cli.github.com/manual/gh_skill_preview). The skill includes three
+references on [setup](skills/gotipe/references/setup.md),
+[content and features](skills/gotipe/references/content-and-features.md) and
+[package licenses](skills/gotipe/references/packages-and-licensing.md).
+
+```sh
+gh skill preview veniameen/gotipe-skills gotipe
+```
+
+To install the reviewed skill for this project with GitHub CLI 2.107.0, run
+
+```sh
+gh skill install veniameen/gotipe-skills gotipe --agent codex --scope project
+```
+
+For GitHub Copilot or Cursor, replace `codex` with `github-copilot` or `cursor`.
+These targets share `.agents/skills/gotipe` at project scope. Install once.
+To pin a revision, use `gotipe@COMMIT_SHA` in both commands with the full SHA you reviewed.
+
+## Ask for a small test
+
+> Use the gotipe skill to write a Node.js test with `@gotipe/markdown@0.1.3`.
+> Parse the string `"*   Test the résumé\r\n\r\nStatus: queued.\r\n"` and keep its
+> source snapshot. Change `queued` to `ready` in the parsed paragraph.
+> Compare `serializeMarkdown(revised, snapshot).text` with the expected UTF-8 bytes.
+> Show the first difference if the test fails.
+
+The expected result is 41 bytes. The spaces after the asterisk and all three CRLF
+line endings should survive. The [worked example](https://gotipe.com/docs/guides/edit-markdown-without-reformatting/)
+tests a longer release note with a heading and front matter.
+
+The editor can reuse the original bytes of unchanged blocks
+when the surrounding syntax allows it. Check the diff before overwriting a file,
+especially when editing [Pandoc markup](https://gotipe.com/docs/conversion/markdown/#check-a-pandoc-span-before-saving).
+
+The skill installs instructions. The headless core and framework adapters use the MIT
+license. The ready-made React UI and themes have a [commercial license](https://gotipe.com/docs/resources/licensing/).
+
+## Source
+
+The [integration skill](skills/gotipe/SKILL.md) and its references come from the
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/387cb9bce5e9242bc05690de2024646ffacf09c9/.agents/skills/gotipe).
+This repository exposes the same files at the standard `skills/gotipe` path for
+GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
