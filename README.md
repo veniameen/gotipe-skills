@@ -49,6 +49,21 @@ especially when editing [Pandoc markup](https://gotipe.com/docs/conversion/markd
 The skill installs instructions. The headless core and framework adapters use the MIT
 license. The ready-made React UI and themes have a [commercial license](https://gotipe.com/docs/resources/licensing/).
 
+## Check a Markdown export in Node.js
+
+Try this in an empty directory with Node.js 24.
+
+> Use the gotipe skill to download and verify the
+> [Markdown example](https://gotipe.com/docs/conversion/overview/#convert-markdown-to-pdf-and-docx-in-nodejs).
+> Export the sample proposal to PDF and DOCX. Change just the site visit fee
+> from EUR 240 to EUR 250 in the local Markdown file and export it again.
+> Check the table and logo in both formats. Show me where to find all four files.
+
+The second row and the third row should still read EUR 120 and EUR 90.
+Open the first pair to check that the original quote is still there.
+For your own Markdown text, see the [Node module](skills/gotipe/references/content-and-features.md#markdown-to-pdf-and-docx-in-nodejs)
+and the [server guide](https://gotipe.com/docs/conversion/server/).
+
 ## Check one edit in an existing React app
 
 In a React TypeScript app initialized with shadcn/ui, preview the MIT component
@@ -111,10 +126,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/0c96d8df570ede6dfa01e54e2ca429f2ee81af8a/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/0c96d8df570ede6dfa01e54e2ca429f2ee81af8a/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/589b6dbbd1060db5db081b7dbae0903e59dd9b0a/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/589b6dbbd1060db5db081b7dbae0903e59dd9b0a/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/0c96d8df570ede6dfa01e54e2ca429f2ee81af8a/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/589b6dbbd1060db5db081b7dbae0903e59dd9b0a/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
