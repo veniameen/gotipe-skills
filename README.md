@@ -61,7 +61,14 @@ Try this in an empty directory with Node.js 24.
 
 The second row and the third row should still read EUR 120 and EUR 90.
 Open the first pair to check that the original quote is still there.
-For your own Markdown text, see the [Node module](skills/gotipe/references/content-and-features.md#markdown-to-pdf-and-docx-in-nodejs)
+
+For a local UTF-8 note without images, open `markdown-to-pdf-docx` in the
+[Node.js template](https://github.com/veniameen/gotipe-node-render-example#export-your-own-markdown-file).
+After installing its dependencies, run `npm start -- --input "../../My note.md"`
+if the note is beside the cloned repository. Check a line in both `document.pdf`
+and `document.docx` in the new `review-*` directory. Keep private notes outside the clone.
+
+For Markdown supplied by your application, see the [Node module](skills/gotipe/references/content-and-features.md#markdown-to-pdf-and-docx-in-nodejs)
 and the [server guide](https://gotipe.com/docs/conversion/server/).
 
 ## Check one edit in an existing React app
