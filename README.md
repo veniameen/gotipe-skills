@@ -49,11 +49,44 @@ especially when editing [Pandoc markup](https://gotipe.com/docs/conversion/markd
 The skill installs instructions. The headless core and framework adapters use the MIT
 license. The ready-made React UI and themes have a [commercial license](https://gotipe.com/docs/resources/licensing/).
 
-## Try a React project
+## Check one edit in an existing React app
 
-For an existing React app, ask the agent to [add MarkdownFile](https://gotipe.com/docs/frameworks/react/#add-markdownfile-to-an-existing-app).
-The MIT component edits one loaded file. Your app handles saving. Try editing the last
-line and verify that the saved file retains its YAML and line endings.
+In a React TypeScript app initialized with shadcn/ui, preview the MIT component
+from the project root. With shadcn 4.24.1 this also works when the MCP server
+reports `NOT_CONFIGURED` for `@gotipe`.
+
+```sh
+npx shadcn@4.24.1 add https://gotipe.com/r/markdown-file.json --dry-run
+```
+
+Look for one file and three dependencies, `@gotipe/core`, `@gotipe/markdown`
+and `@gotipe/react`. The path follows `aliases.components`. In a Vite app where
+`@` resolves to `src` and the alias is `@/widgets`, the file goes in
+`src/widgets/markdown-file.tsx`.
+
+> Use the gotipe skill. Inspect https://gotipe.com/r/markdown-file.json and add
+> MarkdownFile by URL. Keep my entry point, React versions and registry settings.
+> Stop if the target file already exists. Mount the sample Note from the React
+> guide and record both arguments to onSave in memory. Check the file ID, text
+> and editor focus after typing 1 at the end of Draft A, then undo the edit.
+
+Use [the sample Note](https://gotipe.com/docs/frameworks/react/#add-markdownfile-to-an-existing-app)
+with sample text only. Look for this pair after typing, including the final newline.
+
+```json
+["release.md", "---\ntitle: Release\n---\n\n__Keep this__\n\nDraft A1\n"]
+```
+
+Undo should restore `Draft A` and leave the cursor in the editor. Installing by
+URL leaves your registry settings alone. To enable [future searches through shadcn MCP](https://gotipe.com/docs/getting-started/installation/#find-the-editor-with-shadcn-mcp),
+follow the registry setup in the guide. Without shadcn/ui, use the manual install
+on the React page.
+
+[Share your result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=React%20MarkdownFile%20with%20shadcn).
+Mention your shadcn version and the first unexpected change, if any. Reports
+are public. Leave out private files, paths and credentials.
+
+## Try a React project
 
 Ask the agent to compare the two notes in the [React and Vite project](https://gotipe.com/docs/frameworks/react/#run-a-react-markdown-editor-in-vite).
 The project includes a lockfile and uses the MIT adapter. After switching notes, check
@@ -78,10 +111,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/20c13419e286cc1e01dddbcb5f0316417f6d283e/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/20c13419e286cc1e01dddbcb5f0316417f6d283e/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/0c96d8df570ede6dfa01e54e2ca429f2ee81af8a/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/0c96d8df570ede6dfa01e54e2ca429f2ee81af8a/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/20c13419e286cc1e01dddbcb5f0316417f6d283e/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/0c96d8df570ede6dfa01e54e2ca429f2ee81af8a/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
