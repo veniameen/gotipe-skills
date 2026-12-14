@@ -59,6 +59,23 @@ Ask the agent to compare the two notes in the [React and Vite project](https://g
 The project includes a lockfile and uses the MIT adapter. After switching notes, check
 that both YAML titles and the different line endings survived. Reloading resets both notes.
 
+## Start from a React template
+
+[Try the two notes in your browser](https://veniameen.github.io/gotipe-react-markdown-example/).
+To change the code, open the [React Markdown template](https://github.com/veniameen/gotipe-react-markdown-example)
+and choose **Use this template** → **Create a new repository**. Clone your copy,
+run `npm ci --ignore-scripts` with Node.js 24 and install the skill in that project
+as described above.
+
+> Use the gotipe skill in this React project. Add c.md from the README to the notes
+> in src/App.tsx. Keep the two existing strings and the save handler intact.
+> Run npm run build. Explain which saved strings should change if I append 3 to
+> Draft C, switch to a.md and come back.
+
+Run `npm run dev` and open the local address. Try the edit in **c.md**.
+After the round trip, only the third string should have changed. Look for
+`title: Gamma`, `__Keep this too__` and `Draft C3`. Reloading resets all three files.
+
 ## Source
 
 The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/20c13419e286cc1e01dddbcb5f0316417f6d283e/.agents/.claude-plugin/plugin.json)
