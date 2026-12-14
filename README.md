@@ -49,6 +49,20 @@ especially when editing [Pandoc markup](https://gotipe.com/docs/conversion/markd
 The skill installs instructions. The headless core and framework adapters use the MIT
 license. The ready-made React UI and themes have a [commercial license](https://gotipe.com/docs/resources/licensing/).
 
+## Check whose edit Undo removes
+
+> Use the GoTipe skill to run two React editors on one page without a sync
+> server. Have each person edit the same sentence. What stays on both screens
+> when the first person presses Undo?
+
+In the [local example](https://github.com/veniameen/gotipe-collaboration-restore-example/tree/main/react),
+Alice adds a time and Bob adds the word Main. Undo in Alice should remove only
+the time. Redo in Alice, then undo in Bob. Now the time stays and Main disappears.
+
+The [setup and test](skills/gotipe/SKILL.md#sync-two-react-editors-on-one-page)
+use MIT packages. The two editors exchange updates in memory. Reloading the page
+discards their edits.
+
 ## Check a Markdown export in Node.js
 
 Try this in an empty directory with Node.js 24.
