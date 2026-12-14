@@ -1,0 +1,58 @@
+name: Check skill source
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Read the upstream revision from the source links
+        id: source
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          readme = Path("README.md").read_text(encoding="utf-8")
+          links = re.findall(r"\(https://github\.com/veniameen/gotipe/(tree|blob)/([0-9a-f]{40})/([^)]*)\)", readme)
+          expected = {
+              ("tree", ".agents/skills/gotipe"),
+              ("blob", ".agents/.claude-plugin/plugin.json"),
+              ("blob", "LICENSE-MIT"),
+          }
+          revisions = {rev for kind, rev, path in links if (kind, path) in expected}
+          if len(revisions) != 1 or not expected.issubset({(kind, path) for kind, _, path in links}):
+              raise SystemExit("Pin all three README source links to the same full upstream commit.")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"revision={revisions.pop()}", file=out)
+          PY
+
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: veniameen/gotipe
+          ref: ${{ steps.source.outputs.revision }}
+          persist-credentials: false
+          path: upstream
+          sparse-checkout: |
+            .agents/skills/gotipe
+            .agents/.claude-plugin
+
+      - name: Compare the two skill trees and check the license links
+        run: |
+          test -s upstream/.agents/.claude-plugin/plugin.json
+          test -s upstream/LICENSE-MIT
+          source_tree=$(git -C upstream rev-parse HEAD:.agents/skills/gotipe)
+          copy_tree=$(git rev-parse HEAD:skills/gotipe)
+          if [ "$source_tree" != "$copy_tree" ]; then
+            echo "Update the README source links or sync the skill files with the pinned commit."
+            exit 1
+          fi

@@ -1,12 +1,19 @@
 # GoTipe integration skill
 
-Give your coding agent the [GoTipe](https://github.com/veniameen/gotipe) package names,
-configuration examples and checks for a first edit. Use it when your app stores Markdown
-or needs a block editor in React, Vue 3, Svelte or Solid.
+Ask your agent to [change one word without reformatting a Markdown file](#ask-for-a-small-test),
+[undo one edit in a shared React document](#check-whose-edit-undo-removes)
+or [export a quote to PDF and Word](#check-a-markdown-export-in-nodejs).
+The [GoTipe](https://github.com/veniameen/gotipe) skill also covers editor setup
+in React, Vue 3, Svelte and Solid.
 
 ## Try it in an existing project
 
-From the root of your application, preview the instructions with
+Choose one installer. Use the root of the project your agent will open.
+The skill adds instructions. You install the editor packages separately.
+
+### GitHub CLI
+
+Preview the instructions with
 [GitHub CLI](https://cli.github.com/manual/gh_skill_preview). The skill includes three
 references on [setup](skills/gotipe/references/setup.md),
 [content and features](skills/gotipe/references/content-and-features.md) and
@@ -30,6 +37,28 @@ the full commit ID. With GitHub CLI 2.107.0, installing `gotipe@COMMIT_SHA` sele
 that version but leaves the skill unpinned. Check the result with
 `gh skill list --agent codex --scope project --json skillName,version,pinned`.
 
+### Node.js and npm
+
+If `gh` reports `unknown command "skill"`, you can use Node.js 22.20 or newer
+and npm. List the available skills first.
+
+```sh
+npx --yes skills@1.11.0 add veniameen/gotipe-skills --list
+```
+
+Review [the instructions](skills/gotipe/SKILL.md) and their references before
+installing. Check for an existing local copy first. The next command skips
+confirmation. The [skills CLI](https://skills.sh/docs/cli) supports
+`DISABLE_TELEMETRY=1` to opt out of its usage reporting.
+
+```sh
+npx --yes skills@1.11.0 add veniameen/gotipe-skills --skill gotipe --agent codex --copy --yes
+npx --yes skills@1.11.0 list --json
+```
+
+Look for `gotipe` with scope `project`. In a clean project this copies four files
+into `.agents/skills/gotipe` and creates `skills-lock.json`.
+
 ## Ask for a small test
 
 > Use the gotipe skill to write a Node.js test with `@gotipe/markdown@0.1.3`.
@@ -41,6 +70,36 @@ that version but leaves the skill unpinned. Check the result with
 The expected result is 41 bytes. The spaces after the asterisk and all three CRLF
 line endings should survive. The [worked example](https://gotipe.com/docs/guides/edit-markdown-without-reformatting/)
 tests a longer release note with a heading and front matter.
+
+<details>
+<summary>Check the agent’s answer with Node.js 24</summary>
+
+In a POSIX shell, start in a new, empty directory. The explicit npm prefix keeps
+the dependency in this directory even if the parent is a Node.js project. The
+example edits a copy of the parsed data. Its block indexes apply to this note.
+
+```sh
+npm install --prefix . --no-save --ignore-scripts --no-audit --no-fund @gotipe/markdown@0.1.3
+node --input-type=module <<'JS'
+import assert from "node:assert/strict";
+import { parseMarkdown, serializeMarkdown } from "@gotipe/markdown";
+
+const source = "*   Test the résumé\r\n\r\nStatus: queued.\r\n";
+const { doc, snapshot } = parseMarkdown(source);
+const revised = structuredClone(doc);
+const span = revised.blocks[1].content[0];
+assert.equal(span.text, "Status: queued.");
+span.text = "Status: ready.";
+
+const actual = Buffer.from(serializeMarkdown(revised, snapshot).text);
+const expected = Buffer.from(source.replace("queued", "ready"));
+assert.equal(expected.length, 41);
+assert.deepEqual(actual, expected);
+console.log("All 41 bytes match.");
+JS
+```
+
+</details>
 
 The editor can reuse the original bytes of unchanged blocks
 when the surrounding syntax allows it. Check the diff before overwriting a file,
@@ -65,7 +124,9 @@ discards their edits.
 
 ## Check a Markdown export in Node.js
 
-Try this in an empty directory with Node.js 24.
+Use Node.js 24. [Install the skill](#try-it-in-an-existing-project) in the project
+first. Keep the agent in that project and ask it to put the example in a fresh
+subdirectory.
 
 > Use the gotipe skill to download and verify the
 > [Markdown example](https://gotipe.com/docs/conversion/overview/#convert-markdown-to-pdf-and-docx-in-nodejs).
@@ -76,11 +137,17 @@ Try this in an empty directory with Node.js 24.
 The second row and the third row should still read EUR 120 and EUR 90.
 Open the first pair to check that the original quote is still there.
 
-For a local UTF-8 note without images, open `markdown-to-pdf-docx` in the
-[Node.js template](https://github.com/veniameen/gotipe-node-render-example#export-your-own-markdown-file).
-After installing its dependencies, run `npm start -- --input "../../My note.md"`
-if the note is beside the cloned repository. Check a line in both `document.pdf`
-and `document.docx` in the new `review-*` directory. Keep private notes outside the clone.
+For your own UTF-8 note without images, put `My note.md` beside the folder
+you extracted or cloned. Follow the [setup for your download](https://github.com/veniameen/gotipe-node-render-example#export-your-own-markdown-file).
+Run the matching command from inside `markdown-to-pdf-docx`.
+
+| Download | Command |
+| --- | --- |
+| Standalone exporter ZIP | `npm start -- --input "../My note.md"` |
+| Full Node.js project | `npm start -- --input "../../My note.md"` |
+
+Check a line from the note in `document.pdf` and `document.docx` in the new
+`review-*` directory. Keep private notes outside the clone.
 
 For Markdown supplied by your application, see the [Node module](skills/gotipe/references/content-and-features.md#markdown-to-pdf-and-docx-in-nodejs)
 and the [server guide](https://gotipe.com/docs/conversion/server/).
@@ -147,10 +214,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/589b6dbbd1060db5db081b7dbae0903e59dd9b0a/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/589b6dbbd1060db5db081b7dbae0903e59dd9b0a/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/7886d0763d8d485b425ecd719a6daa041e40ebe1/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/7886d0763d8d485b425ecd719a6daa041e40ebe1/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/589b6dbbd1060db5db081b7dbae0903e59dd9b0a/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/7886d0763d8d485b425ecd719a6daa041e40ebe1/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
