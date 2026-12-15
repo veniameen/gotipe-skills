@@ -195,6 +195,22 @@ Ask the agent to compare the two notes in the [React and Vite project](https://g
 The project includes a lockfile and uses the MIT adapter. After switching notes, check
 that both YAML titles and the different line endings survived. Reloading resets both notes.
 
+### Check React Markdown autosave after a reload
+
+[Try tab autosave](https://veniameen.github.io/gotipe-react-markdown-example/?autosave=tab) or
+[download the project and tests](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-react-autosave.zip)
+([SHA-256](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-react-autosave.zip.sha256)).
+Use sample notes. In the extracted project, install the skill and try this request.
+
+> Use the gotipe skill to run this project with Node.js 24. Compare the plain Vite URL
+> with `?autosave=tab` in a fresh tab. Append 1 to Draft A and 2 to Draft B. Reload,
+> reopen both notes and show me the two saved Markdown strings for each mode.
+> If you cannot run a browser, give me the steps and say what remains untested.
+
+The plain URL restores the samples. In the tab demo, look for **Draft A1** and
+**Draft B2** with their original titles and line endings. The app keeps temporary
+drafts in `sessionStorage`. It never writes to the original files.
+
 ## Start from a React template
 
 [Try the two notes in your browser](https://veniameen.github.io/gotipe-react-markdown-example/).
@@ -214,10 +230,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/7886d0763d8d485b425ecd719a6daa041e40ebe1/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/7886d0763d8d485b425ecd719a6daa041e40ebe1/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/96c3727df517a070728e118f75d9c7528ed5f943/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/96c3727df517a070728e118f75d9c7528ed5f943/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/7886d0763d8d485b425ecd719a6daa041e40ebe1/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/96c3727df517a070728e118f75d9c7528ed5f943/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
