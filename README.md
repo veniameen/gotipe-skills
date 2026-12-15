@@ -211,6 +211,17 @@ The plain URL restores the samples. In the tab demo, look for **Draft A1** and
 **Draft B2** with their original titles and line endings. The app keeps temporary
 drafts in `sessionStorage`. It never writes to the original files.
 
+### Check a local Markdown plan
+
+In the [autosave project](https://github.com/veniameen/gotipe-react-markdown-example#check-your-own-markdown-plan)
+above, you can test the actual editor without a browser. Try this prompt with a local agent.
+
+> Run `node scripts/check-plan.mjs` first. Use my chosen file in place of
+> `../PLAN.md` in `node scripts/check-plan.mjs ../PLAN.md`. Tell me whether the first
+> save, one insertion and a second save all match. Keep the original file unchanged.
+> If you get REVIEW, report the byte and line number without showing any of the text.
+> If you get SKIP, ask me for a plain paragraph to test.
+
 ## Start from a React template
 
 [Try the two notes in your browser](https://veniameen.github.io/gotipe-react-markdown-example/).
@@ -230,10 +241,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/96c3727df517a070728e118f75d9c7528ed5f943/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/96c3727df517a070728e118f75d9c7528ed5f943/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/abf51aaefac5b4903a515ba6307f7430b452da63/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/abf51aaefac5b4903a515ba6307f7430b452da63/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/96c3727df517a070728e118f75d9c7528ed5f943/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/abf51aaefac5b4903a515ba6307f7430b452da63/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
