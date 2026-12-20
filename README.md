@@ -225,8 +225,9 @@ without installing packages or uploading the plan. Try this prompt with a local 
 > If you get REVIEW, report the byte and line number without showing any of the text.
 > If you get SKIP, tell me which part the checker could not test.
 
-If your plan only contains a checklist, keep the original and make a separate
-copy. Change one word in a top-level list item, leaving the checkbox intact.
+To verify a change to your own checklist, keep the original and make a copy.
+Check or uncheck one single-line task in a top-level list. To test a label
+instead, change the first word and leave the checkbox intact.
 
 > Run `node scripts/check-plan.mjs ../PLAN.md --expect ../EDITED.md` with my two
 > copies. Does the first edit match the expected bytes? Check whether the first
@@ -252,10 +253,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/cd92b12e2bb6eed35c9526f0dcafbefa1ed4f49f/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/cd92b12e2bb6eed35c9526f0dcafbefa1ed4f49f/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/58b1154fb30a121a2eb2b1fbc0d8a56fb0b7fc11/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/58b1154fb30a121a2eb2b1fbc0d8a56fb0b7fc11/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/cd92b12e2bb6eed35c9526f0dcafbefa1ed4f49f/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/58b1154fb30a121a2eb2b1fbc0d8a56fb0b7fc11/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
