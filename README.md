@@ -225,7 +225,15 @@ without installing packages or uploading the plan. Try this prompt with a local 
 > If you get REVIEW, report the byte and line number without showing any of the text.
 > If you get SKIP, tell me which part the checker could not test.
 
-To verify a change to your own checklist, keep the original and make a copy.
+For a single-line task in a top-level checklist, one file is enough. Here
+the task is on line 4. Count blank lines when choosing yours.
+
+> Run `node scripts/check-plan.mjs "../PLAN.md" --toggle 4` with my selected path
+> and line. Check whether only the box changed and whether the same bytes survived
+> reopening. Keep the file unchanged. Use `--summary` if I need a result without
+> positions. Leave paths and document text out of your reply.
+
+To compare two versions of a checklist, keep the original and make a copy.
 Check or uncheck one single-line task in a top-level list. To test a label
 instead, change the first word and leave the checkbox intact.
 
@@ -253,10 +261,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/58b1154fb30a121a2eb2b1fbc0d8a56fb0b7fc11/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/58b1154fb30a121a2eb2b1fbc0d8a56fb0b7fc11/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/e40781a39826f4d3b95f5968c89a91fd24b141a5/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/e40781a39826f4d3b95f5968c89a91fd24b141a5/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/58b1154fb30a121a2eb2b1fbc0d8a56fb0b7fc11/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/e40781a39826f4d3b95f5968c89a91fd24b141a5/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
