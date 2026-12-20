@@ -225,6 +225,14 @@ without installing packages or uploading the plan. Try this prompt with a local 
 > If you get REVIEW, report the byte and line number without showing any of the text.
 > If you get SKIP, tell me which part the checker could not test.
 
+If you want to check a particular paragraph, choose the line yourself.
+For instance, on line 12 of a local file you could ask for a short result.
+
+> Run `node scripts/check-plan.mjs "../PLAN.md" 12 --summary` with my chosen
+> file. Check whether a one-word insertion leaves the rest of the file intact
+> after reopening. Omit the command, file path, document text and positions
+> from your reply. If it skips that line, leave the question open.
+
 For a single-line task in a top-level checklist, one file is enough. Here
 the task is on line 4. Count blank lines when choosing yours.
 
@@ -261,10 +269,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/e40781a39826f4d3b95f5968c89a91fd24b141a5/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/e40781a39826f4d3b95f5968c89a91fd24b141a5/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/336b4ec11ca074443933ebb0ed03f29b77a59f25/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/336b4ec11ca074443933ebb0ed03f29b77a59f25/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/e40781a39826f4d3b95f5968c89a91fd24b141a5/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/336b4ec11ca074443933ebb0ed03f29b77a59f25/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
