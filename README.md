@@ -245,6 +245,11 @@ To compare two versions of a checklist, keep the original and make a copy.
 Check or uncheck one single-line task in a top-level list. To test a label
 instead, change the first word and leave the checkbox intact.
 
+For a wrapped paragraph in a plan or
+[agent instructions](https://github.com/veniameen/gotipe-react-markdown-example#check-agentsmd-or-skillmd),
+change one plain word on a single source line. Keep all line breaks.
+Only use copies you choose. Ask the agent to compare the files locally.
+
 > Run `node scripts/check-plan.mjs ../PLAN.md --expect ../EDITED.md` with my two
 > copies. Does the first edit match the expected bytes? Check whether the first
 > unexpected difference is on another line. Keep paths and text private. If the
@@ -269,10 +274,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/336b4ec11ca074443933ebb0ed03f29b77a59f25/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/336b4ec11ca074443933ebb0ed03f29b77a59f25/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/6d2bf088177b02c0bcb69771b50ccdf8feb3a450/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/6d2bf088177b02c0bcb69771b50ccdf8feb3a450/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/336b4ec11ca074443933ebb0ed03f29b77a59f25/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/6d2bf088177b02c0bcb69771b50ccdf8feb3a450/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
