@@ -257,6 +257,17 @@ Extract into a fresh folder. In `gotipe-markdown-check` with Node.js 22, 24 or 2
 run the [check](https://github.com/veniameen/gotipe-react-markdown-example#check-your-own-markdown-plan)
 without installing packages or uploading the plan.
 
+**Which line do I need?** Run this locally with the path to your copy.
+
+```sh
+node scripts/check-plan.mjs "../My plan.md" --task-lines
+```
+
+You get line numbers without task text. “No edit was tested” means you still
+need to try the change. Open the file in your editor and check the label on
+the row you want. Keep that number private if you like. For example, if the
+task is on line 5, run
+
 ```sh
 node scripts/check-plan.mjs "../My plan.md" --toggle 5 --summary
 ```
@@ -357,10 +368,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/f32e4ce4ab9f38f805ca3817c4523b5337614bff/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/f32e4ce4ab9f38f805ca3817c4523b5337614bff/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/9934eb83d8f38a3342244331157e43e66d1c635c/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/9934eb83d8f38a3342244331157e43e66d1c635c/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/f32e4ce4ab9f38f805ca3817c4523b5337614bff/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/9934eb83d8f38a3342244331157e43e66d1c635c/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
