@@ -1,7 +1,8 @@
 # GoTipe integration skill
 
 [Check a task in your own Markdown file](#check-a-local-markdown-plan) without
-sending the file to an agent. Or ask your agent to [change one word without reformatting a Markdown file](#ask-for-a-small-test),
+sending the file to an agent. For two versions of the same note,
+[check both edits offline](#check-two-markdown-drafts). Or ask your agent to [change one word without reformatting a Markdown file](#ask-for-a-small-test),
 [undo one edit in a shared React document](#check-whose-edit-undo-removes)
 or [export a quote to PDF and Word](#check-a-markdown-export-in-nodejs).
 The [GoTipe](https://github.com/veniameen/gotipe) skill also covers editor setup
@@ -122,6 +123,35 @@ the time. Redo in Alice, then undo in Bob. Now the time stays and Main disappear
 The [setup and test](skills/gotipe/SKILL.md#sync-two-react-editors-on-one-page)
 use MIT packages. The two editors exchange updates in memory. Reloading the page
 discards their edits.
+
+## Check two Markdown drafts
+
+Suppose you change the release date and an agent changes the reviewer.
+Can you reopen the note with both edits and the original YAML header?
+
+[Download the offline ZIP](https://gotipe.com/examples/gotipe-two-drafts.zip) and
+verify the [SHA-256 checksum](https://gotipe.com/examples/gotipe-two-drafts.zip.sha256).
+Extract into a fresh folder. In `gotipe-two-drafts`, use Node.js 24.
+The dependencies are included. Give the agent this prompt if you only want a command.
+
+> Give me the command to verify two independent edits to one Markdown note.
+> Use placeholder paths, original first. Leave the files on my computer.
+> What would a pass tell me?
+
+The [skill](skills/gotipe/SKILL.md#check-two-markdown-drafts) uses this command.
+
+```sh
+node reopen-collaborative-markdown.mjs --merge "../PLAN.md" "../DATE.md" "../REVIEW.md"
+```
+
+Substitute your paths locally. Both copies must start from the same original.
+Each changes one plain, single-line paragraph in a different place. Leave all
+other bytes alone. Use UTF-8 files up to 64 KiB each. PASS verifies the edits
+after reopening in both delivery orders. The check writes no files. On SKIP
+or REVIEW, compare the copies yourself.
+
+[Ask about your own edit](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
+What needed to survive, and what did? Omit document text, names and paths.
 
 ## Check a Markdown export in Node.js
 
@@ -327,10 +357,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/76e04c20363551c9c6ef3122dcc0313444597e37/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/76e04c20363551c9c6ef3122dcc0313444597e37/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/f32e4ce4ab9f38f805ca3817c4523b5337614bff/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/f32e4ce4ab9f38f805ca3817c4523b5337614bff/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/76e04c20363551c9c6ef3122dcc0313444597e37/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/f32e4ce4ab9f38f805ca3817c4523b5337614bff/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
