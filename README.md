@@ -1,6 +1,7 @@
 # GoTipe integration skill
 
-Ask your agent to [change one word without reformatting a Markdown file](#ask-for-a-small-test),
+[Check a task in your own Markdown file](#check-a-local-markdown-plan) without
+sending the file to an agent. Or ask your agent to [change one word without reformatting a Markdown file](#ask-for-a-small-test),
 [undo one edit in a shared React document](#check-whose-edit-undo-removes)
 or [export a quote to PDF and Word](#check-a-markdown-export-in-nodejs).
 The [GoTipe](https://github.com/veniameen/gotipe) skill also covers editor setup
@@ -213,11 +214,36 @@ drafts in `sessionStorage`. It never writes to the original files.
 
 ### Check a local Markdown plan
 
+For a private file, you can ask for instructions alone. Run the command yourself
+in a local terminal. Keep the actual path and document out of the conversation.
+
+> Use the gotipe skill. How can I check whether toggling a task on line 5
+> changes anything else after I reopen my Markdown file? Give me the offline
+> command with a placeholder path. Don't open my file or run the command.
+
 [Download the offline plan check (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
 and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
 Extract into a fresh folder. In `gotipe-markdown-check` with Node.js 24 you can
 run the [check](https://github.com/veniameen/gotipe-react-markdown-example#check-your-own-markdown-plan)
-without installing packages or uploading the plan. Try this prompt with a local agent.
+without installing packages or uploading the plan.
+
+```sh
+node scripts/check-plan.mjs "../My plan.md" --toggle 5 --summary
+```
+
+Replace the path and line number locally. Count from 1, including any YAML header
+and blank lines. Choose a single-line task in a top-level checklist. GoTipe toggles
+the box in memory and leaves your file alone. Look for three passes covering the
+original save, the one changed checkbox and a save after reopening. If you see
+`SKIP edit`, the toggle is unverified. Run locally without `--summary` for line hints.
+
+[Ask for help or share a result](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20task%20check).
+One sentence about what you tried and what survived on your own file is enough.
+The issue is public. Leave out file names, paths, document text and terminal output.
+
+#### Let a local agent run the check
+
+If you want the agent to work on a file you select, try one of these prompts.
 
 > Run `node scripts/check-plan.mjs` first. Use my chosen file in place of
 > `../PLAN.md` in `node scripts/check-plan.mjs ../PLAN.md`. Tell me whether the first
@@ -233,13 +259,12 @@ For instance, on line 12 of a local file you could ask for a short result.
 > after reopening. Omit the command, file path, document text and positions
 > from your reply. If it skips that line, leave the question open.
 
-For a single-line task in a top-level checklist, one file is enough. Here
-the task is on line 4. Count blank lines when choosing yours.
+For a task, give the local agent the file and the line number.
 
-> Run `node scripts/check-plan.mjs "../PLAN.md" --toggle 4` with my selected path
-> and line. Check whether only the box changed and whether the same bytes survived
-> reopening. Keep the file unchanged. Use `--summary` if I need a result without
-> positions. Leave paths and document text out of your reply.
+> Run `node scripts/check-plan.mjs "../My plan.md" --toggle 5 --summary` with my
+> selected path and line. Check whether only the box changed and whether the same
+> bytes survived reopening. Keep the file unchanged. Leave paths and document
+> text out of your reply.
 
 To compare two versions of a checklist, keep the original and make a copy.
 Check or uncheck one single-line task in a top-level list. To test a label
@@ -274,10 +299,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/6d2bf088177b02c0bcb69771b50ccdf8feb3a450/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/6d2bf088177b02c0bcb69771b50ccdf8feb3a450/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/fc9a44626e69f45482f96ea1088b5c7edb0847a5/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/fc9a44626e69f45482f96ea1088b5c7edb0847a5/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/6d2bf088177b02c0bcb69771b50ccdf8feb3a450/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/fc9a44626e69f45482f96ea1088b5c7edb0847a5/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
