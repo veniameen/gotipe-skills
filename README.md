@@ -248,6 +248,20 @@ node scripts/check-plan.mjs "../My plan.md" --expect "../Edited plan.md" --summa
 Replace both paths locally. The checker replays the difference in memory.
 Neither file changes. Keep both files out of the chat.
 
+If an agent changed the YAML front matter while you edited a sentence, ask
+the skill for a command using all three versions. Try the files in the ZIP.
+
+```sh
+node scripts/check-plan.mjs samples/PLAN.md --expect samples/EDITED.md --latest samples/LATEST.md
+```
+
+Look for `PASS your edit on line 9` between the two passing save checks.
+The agent moved the meeting to 17:00. Your draft says “Confirm the schedule”.
+Decide whether you meant to confirm the new time before saving. For your own
+files use the original, your draft with its original header and the current
+disk copy in that order. Add `--summary` to hide positions. A change to the
+body on disk stops the check. The host must still verify the revision when writing.
+
 [Ask for help or share a result](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20task%20check).
 One sentence about what you tried and what survived on your own file is enough.
 The issue is public. Leave out file names, paths, document text and terminal output.
@@ -310,10 +324,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/0871124206733c7d544553b73a40e791bb606acc/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/0871124206733c7d544553b73a40e791bb606acc/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/9a5597531d469852dc340689e7f1a816633de218/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/9a5597531d469852dc340689e7f1a816633de218/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/0871124206733c7d544553b73a40e791bb606acc/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/9a5597531d469852dc340689e7f1a816633de218/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
