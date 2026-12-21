@@ -223,7 +223,7 @@ in a local terminal. Keep the actual path and document out of the conversation.
 
 [Download the offline plan check (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
 and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
-Extract into a fresh folder. In `gotipe-markdown-check` with Node.js 24 you can
+Extract into a fresh folder. In `gotipe-markdown-check` with Node.js 22, 24 or 26 you can
 run the [check](https://github.com/veniameen/gotipe-react-markdown-example#check-your-own-markdown-plan)
 without installing packages or uploading the plan.
 
@@ -232,10 +232,13 @@ node scripts/check-plan.mjs "../My plan.md" --toggle 5 --summary
 ```
 
 Replace the path and line number locally. Count from 1, including any YAML header
-and blank lines. Choose a single-line task in a top-level checklist. GoTipe toggles
+and blank lines. Choose a single-line task or subtask. GoTipe toggles
 the box in memory and leaves your file alone. Look for three passes covering the
 original save, the one changed checkbox and a save after reopening. If you see
 `SKIP edit`, the toggle is unverified. Run locally without `--summary` for line hints.
+
+For a nested example, run `node scripts/check-plan.mjs samples/SUBTASKS.md --toggle 5`.
+Only the subtask changes. Its parent stays open.
 
 Check the label on that line in the latest file. If an agent added a heading,
 line 5 could now point to a different task and still pass. To check the task
@@ -292,8 +295,8 @@ For a task, give the local agent the file and the line number.
 > text out of your reply.
 
 To compare two versions of a checklist, keep the original and make a copy.
-Check or uncheck one single-line task in a top-level list. To test a label
-instead, change the first word and leave the checkbox intact.
+Check or uncheck one single-line task or subtask. To test a label instead,
+change the first word of a top-level item and leave the checkbox intact.
 
 For a wrapped paragraph in a plan or
 [agent instructions](https://github.com/veniameen/gotipe-react-markdown-example#check-agentsmd-or-skillmd),
@@ -324,10 +327,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/9a5597531d469852dc340689e7f1a816633de218/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/9a5597531d469852dc340689e7f1a816633de218/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/76e04c20363551c9c6ef3122dcc0313444597e37/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/76e04c20363551c9c6ef3122dcc0313444597e37/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/9a5597531d469852dc340689e7f1a816633de218/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/76e04c20363551c9c6ef3122dcc0313444597e37/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
