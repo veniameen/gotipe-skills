@@ -185,12 +185,13 @@ and the [server guide](https://gotipe.com/docs/conversion/server/).
 
 ## Check one edit in an existing React app
 
-In a React TypeScript app initialized with shadcn/ui, preview the MIT component
-from the project root. With shadcn 4.24.1 this also works when the MCP server
-reports `NOT_CONFIGURED` for `@gotipe`.
+In an existing React TypeScript app with shadcn/ui, inspect the MIT component
+in the GitHub registry before you install it. You can run these commands even
+when the MCP server reports `NOT_CONFIGURED` for `@gotipe`.
 
 ```sh
-npx shadcn@4.24.1 add https://gotipe.com/r/markdown-file.json --dry-run
+npx shadcn@4.24.1 view veniameen/gotipe/markdown-file
+npx shadcn@4.24.1 add veniameen/gotipe/markdown-file --dry-run
 ```
 
 Look for one file and three dependencies, `@gotipe/core`, `@gotipe/markdown`
@@ -198,17 +199,19 @@ and `@gotipe/react`. The path follows `aliases.components`. In a Vite app where
 `@` resolves to `src` and the alias is `@/widgets`, the file goes in
 `src/widgets/markdown-file.tsx`.
 
-If your app can open an empty file, [check the first edit and undo](skills/gotipe/references/setup.md#the-first-edit-in-an-empty-file)
-before installing. Here is a request you can give your agent.
+If that path is free, run the add command without `--dry-run`. If the preview
+says `overwrite`, replace `--dry-run` with `--diff` to see which lines would
+change. Merge the changes you want to keep. Both previews leave the file alone.
 
-> Use the gotipe skill. Inspect https://gotipe.com/r/markdown-file.json. Does
-> MarkdownFile let me type in a blank note and restore the exact original on
-> undo? If either check fails, skip the CLI and use the manual install from
-> GitHub. Otherwise add it by URL. Keep my entry point, React versions and
-> registry settings. Stop if the target file already exists. With sample data
-> only, record both arguments to onSave in memory. Check the first edit in a
-> blank note, then type 1 at the end of Draft A in the React guide's sample
-> Note and undo. Check the file ID, saved text and editor focus.
+Here is a request you can give your agent.
+
+> Use the gotipe skill to add MarkdownFile from the veniameen/gotipe GitHub
+> registry. Keep my entry point, React versions and registry settings. If the
+> target already exists, show me the diff before changing it. With sample data
+> only, record both arguments to onSave in memory. Check the first edit and
+> undo in an empty file and a file with only a YAML header. Type 1 at the end
+> of Draft A in the React guide's sample Note and undo. Check the file ID,
+> saved text and editor focus.
 
 For the empty note, try `source=""`. Type `1` and expect `"1\n"`. Undo should
 restore `""`. Now repeat with [just a YAML header](skills/gotipe/references/setup.md#the-first-edit-in-an-empty-file)
@@ -221,8 +224,8 @@ with sample text only. Look for this pair after typing, including the final newl
 ["release.md", "---\ntitle: Release\n---\n\n__Keep this__\n\nDraft A1\n"]
 ```
 
-Undo should restore `Draft A` and leave the cursor in the editor. Installing by
-URL leaves your registry settings alone. To enable [future searches through shadcn MCP](https://gotipe.com/docs/getting-started/installation/#find-the-editor-with-shadcn-mcp),
+Undo should restore `Draft A` and leave the cursor in the editor. Installing from
+GitHub leaves your registry settings alone. To enable [future searches through shadcn MCP](https://gotipe.com/docs/getting-started/installation/#find-the-editor-with-shadcn-mcp),
 follow the registry setup in the guide. For a manual install, [copy the component](skills/gotipe/references/setup.md#headless-react)
 and [connect it to your app](https://github.com/veniameen/gotipe-react-markdown-example#use-markdownfile-in-your-react-app).
 
@@ -378,10 +381,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/8162b41568221e322f0625c2ab7443235cb70b7a/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/8162b41568221e322f0625c2ab7443235cb70b7a/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/aaa4cf3682032b8dd0e6a20b6a0c82e8a8412813/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/aaa4cf3682032b8dd0e6a20b6a0c82e8a8412813/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/8162b41568221e322f0625c2ab7443235cb70b7a/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/aaa4cf3682032b8dd0e6a20b6a0c82e8a8412813/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
