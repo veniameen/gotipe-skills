@@ -6,7 +6,8 @@ sending the file to an agent. For two versions of the same note,
 [undo one edit in a shared React document](#check-whose-edit-undo-removes)
 or [export a quote to PDF and Word](#check-a-markdown-export-in-nodejs).
 The [GoTipe](https://github.com/veniameen/gotipe) skill also covers editor setup
-in React, Vue 3, Svelte and Solid.
+in React, Vue 3, Svelte and Solid. For an existing Vue file,
+[check a Markdown edit after switching notes](https://github.com/veniameen/gotipe-vue-headless-example#edit-an-existing-markdown-file-in-vue).
 
 ## Try it in an existing project
 
@@ -395,10 +396,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/940c3801385950f432a6f343b139036abf90025b/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/940c3801385950f432a6f343b139036abf90025b/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/2181bc96937c2b7fd3e02922a1a71b543b0ac629/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/2181bc96937c2b7fd3e02922a1a71b543b0ac629/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/940c3801385950f432a6f343b139036abf90025b/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/2181bc96937c2b7fd3e02922a1a71b543b0ac629/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
