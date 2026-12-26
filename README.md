@@ -198,11 +198,21 @@ and `@gotipe/react`. The path follows `aliases.components`. In a Vite app where
 `@` resolves to `src` and the alias is `@/widgets`, the file goes in
 `src/widgets/markdown-file.tsx`.
 
-> Use the gotipe skill. Inspect https://gotipe.com/r/markdown-file.json and add
-> MarkdownFile by URL. Keep my entry point, React versions and registry settings.
-> Stop if the target file already exists. Mount the sample Note from the React
-> guide and record both arguments to onSave in memory. Check the file ID, text
-> and editor focus after typing 1 at the end of Draft A, then undo the edit.
+If your app can open an empty file, [check the first edit and undo](skills/gotipe/references/setup.md#the-first-edit-in-an-empty-file)
+before installing. Here is a request you can give your agent.
+
+> Use the gotipe skill. Inspect https://gotipe.com/r/markdown-file.json. Does
+> MarkdownFile let me type in a blank note and restore the exact original on
+> undo? If either check fails, skip the CLI and use the manual install from
+> GitHub. Otherwise add it by URL. Keep my entry point, React versions and
+> registry settings. Stop if the target file already exists. With sample data
+> only, record both arguments to onSave in memory. Check the first edit in a
+> blank note, then type 1 at the end of Draft A in the React guide's sample
+> Note and undo. Check the file ID, saved text and editor focus.
+
+For the empty note, try `source=""`. Type `1` and expect `"1\n"`. Undo should
+restore `""`. Now repeat with [just a YAML header](skills/gotipe/references/setup.md#the-first-edit-in-an-empty-file)
+and check that the trailing blank line comes back.
 
 Use [the sample Note](https://gotipe.com/docs/frameworks/react/#add-markdownfile-to-an-existing-app)
 with sample text only. Look for this pair after typing, including the final newline.
@@ -213,8 +223,8 @@ with sample text only. Look for this pair after typing, including the final newl
 
 Undo should restore `Draft A` and leave the cursor in the editor. Installing by
 URL leaves your registry settings alone. To enable [future searches through shadcn MCP](https://gotipe.com/docs/getting-started/installation/#find-the-editor-with-shadcn-mcp),
-follow the registry setup in the guide. Without shadcn/ui, use the manual install
-on the React page.
+follow the registry setup in the guide. For a manual install, [copy the component](skills/gotipe/references/setup.md#headless-react)
+and [connect it to your app](https://github.com/veniameen/gotipe-react-markdown-example#use-markdownfile-in-your-react-app).
 
 [Share your result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=React%20MarkdownFile%20with%20shadcn).
 Mention your shadcn version and the first unexpected change, if any. Reports
@@ -368,10 +378,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/9934eb83d8f38a3342244331157e43e66d1c635c/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/9934eb83d8f38a3342244331157e43e66d1c635c/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/8162b41568221e322f0625c2ab7443235cb70b7a/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/8162b41568221e322f0625c2ab7443235cb70b7a/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/9934eb83d8f38a3342244331157e43e66d1c635c/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/8162b41568221e322f0625c2ab7443235cb70b7a/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
