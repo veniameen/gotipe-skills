@@ -360,7 +360,8 @@ Use the **original** line number. Look for three passes including
 Website task. That should skip. For your own files replace the paths and
 append `--summary` to keep positions out of the result.
 
-[Ask for help or share a result](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20task%20check).
+[Comment on the existing Markdown thread](https://github.com/veniameen/gotipe/issues/2)
+or [open an integration question](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20task%20check).
 One sentence about what you tried and what survived on your own file is enough.
 The issue is public. Leave out file names, paths, document text and terminal output.
 
@@ -422,10 +423,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/d219d931784bf6312e6fb1db48ed194109e38246/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/d219d931784bf6312e6fb1db48ed194109e38246/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/296ea4b83d834809320b62d251901af2b4fdd5f3/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/296ea4b83d834809320b62d251901af2b4fdd5f3/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/d219d931784bf6312e6fb1db48ed194109e38246/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/296ea4b83d834809320b62d251901af2b4fdd5f3/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
