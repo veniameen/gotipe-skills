@@ -8,7 +8,10 @@ or [export a quote to PDF and Word](#check-a-markdown-export-in-nodejs).
 The [GoTipe](https://github.com/veniameen/gotipe) skill also covers editor setup
 in React, Vue 3, Svelte and Solid. For an existing Vue file,
 [save and reopen a Markdown copy offline](https://github.com/veniameen/gotipe-vue-headless-example#edit-a-copy-offline)
-by opening `Open.html` from the ZIP in your desktop browser. The terminal preview is optional.
+using [one HTML file from the demo](https://veniameen.github.io/gotipe-vue-headless-example/#offline).
+Check the [HTML checksum](https://veniameen.github.io/gotipe-vue-headless-example/Open.html.sha256) and open the saved
+`Open.html` on desktop. After saving, select the copy in the same tab to verify the change.
+The source ZIP and terminal preview are optional.
 
 ## Try it in an existing project
 
@@ -423,10 +426,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/f9f0c1d7c4e6f043e0f0b55ff6373ab37d90b5a9/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/f9f0c1d7c4e6f043e0f0b55ff6373ab37d90b5a9/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/c76db9bf94c1fafa6c4abbd2a17efa1756907d26/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/c76db9bf94c1fafa6c4abbd2a17efa1756907d26/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/f9f0c1d7c4e6f043e0f0b55ff6373ab37d90b5a9/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/c76db9bf94c1fafa6c4abbd2a17efa1756907d26/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
