@@ -42,25 +42,37 @@ that version but leaves the skill unpinned. Check the result with
 
 ### Node.js and npm
 
-If `gh` reports `unknown command "skill"`, you can use Node.js 22.20 or newer
-and npm. List the available skills first.
+If `gh` reports `unknown command "skill"`, use Node.js 22.20 or newer and npm.
+You can install directly from GitHub even if a directory search for GoTipe
+comes up empty. Preview the available skills first.
 
 ```sh
-npx --yes skills@1.11.0 add veniameen/gotipe-skills --list
+npx --yes skills@1.12.2 add veniameen/gotipe-skills --list
 ```
 
-Review [the instructions](skills/gotipe/SKILL.md) and their references before
-installing. Check for an existing local copy first. The next command skips
-confirmation. The [skills CLI](https://skills.sh/docs/cli) supports
-`DISABLE_TELEMETRY=1` to opt out of its usage reporting.
+**Already have a copy?** Run `npx --yes skills@1.12.2 list --json` in your
+project. Find the `gotipe` entry with scope `project`. Keep the output private
+because it includes local paths. A source of `gotipe.com` means the CLI
+installed the website archive. That archive can lag behind GitHub.
+
+If the status is `modified`, save your changes outside the skill directory
+and compare them with [the GitHub version](skills/gotipe) before replacing
+anything. Check for local files in `.agents/skills/gotipe` even if the CLI
+has no entry for the folder.
+
+Review [the instructions](skills/gotipe/SKILL.md) and their references. To
+install in a clean project or replace a copy you have backed up, run the
+following commands. The first skips confirmation. The [skills CLI](https://skills.sh/docs/cli)
+supports `DISABLE_TELEMETRY=1` to opt out of usage reporting.
 
 ```sh
-npx --yes skills@1.11.0 add veniameen/gotipe-skills --skill gotipe --agent codex --copy --yes
-npx --yes skills@1.11.0 list --json
+npx --yes skills@1.12.2 add veniameen/gotipe-skills --skill gotipe --agent codex --copy --yes
+npx --yes skills@1.12.2 list --json
 ```
 
-Look for `gotipe` with scope `project`. In a clean project this copies four files
-into `.agents/skills/gotipe` and creates `skills-lock.json`.
+Look for source `veniameen/gotipe-skills`, status `tracked` and scope
+`project`. In a clean project this copies four files into
+`.agents/skills/gotipe` and creates `skills-lock.json`.
 
 ## Ask for a small test
 
@@ -334,6 +346,19 @@ files use the original, your draft with its original header and the current
 disk copy in that order. Add `--summary` to hide positions. A change to the
 body on disk stops the check. The host must still verify the revision when writing.
 
+**Two tasks with the same label?** In [the release example](https://github.com/veniameen/gotipe-react-markdown-example#did-the-agent-check-the-right-box),
+both teams have to check their links. The draft ticks the Mobile task.
+An extra YAML field in the copy on disk pushes that task down one line.
+
+```sh
+node scripts/check-plan.mjs samples/RELEASE.md --expect samples/CHECKED.md --latest samples/UPDATED.md --check 9
+```
+
+Use the **original** line number. Look for three passes including
+`PASS checkbox checked on line 10 (original line 9)`. Try `--check 6` for the
+Website task. That should skip. For your own files replace the paths and
+append `--summary` to keep positions out of the result.
+
 [Ask for help or share a result](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20task%20check).
 One sentence about what you tried and what survived on your own file is enough.
 The issue is public. Leave out file names, paths, document text and terminal output.
@@ -396,10 +421,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/2181bc96937c2b7fd3e02922a1a71b543b0ac629/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/2181bc96937c2b7fd3e02922a1a71b543b0ac629/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/97388c0852c7e5f6108fa2c8bf6c208b697fed49/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/97388c0852c7e5f6108fa2c8bf6c208b697fed49/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/2181bc96937c2b7fd3e02922a1a71b543b0ac629/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/97388c0852c7e5f6108fa2c8bf6c208b697fed49/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
