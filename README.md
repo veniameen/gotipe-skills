@@ -7,7 +7,8 @@ sending the file to an agent. If an agent moved a deadline,
 [undo one edit in a shared React document](#check-whose-edit-undo-removes)
 or [export a quote to PDF and Word](#check-a-markdown-export-in-nodejs).
 The [GoTipe](https://github.com/veniameen/gotipe) skill also covers editor setup
-in React, Vue 3, Svelte and Solid. For an existing Vue file,
+in React, Vue 3, Svelte and Solid. [Open a local file in the ready React editor](#open-a-file-in-react).
+For an existing Vue file,
 [save and reopen a Markdown copy offline](https://github.com/veniameen/gotipe-vue-headless-example#edit-a-copy-offline)
 using [one HTML file from the demo](https://veniameen.github.io/gotipe-vue-headless-example/#offline).
 Check the [HTML checksum](https://veniameen.github.io/gotipe-vue-headless-example/Open.html.sha256) and open the saved
@@ -466,6 +467,20 @@ Only use copies you choose. Ask the agent to compare the files locally.
 > unexpected difference is on another line. Keep paths and text private. If the
 > check skips my edit, report the hint and leave the result unverified.
 
+## Open a file in React
+
+Ask your agent to try the [Vite file example](skills/gotipe/references/setup.md#open-and-save-a-markdown-file-in-the-ready-react-editor).
+
+> Use the gotipe skill in a new Vite starter. Open a temporary Markdown file with one
+> unchecked task. Check it and save a copy. Compare both files byte for byte and reopen
+> the download. Did only the space in the checkbox change? Leave my own files alone.
+
+To try it yourself, run `npm run markdown` in the installed
+[GitHub starter](https://github.com/veniameen/gotipe/tree/main/examples/vite-react#open-a-markdown-file).
+Use Ctrl+O (⌘O on Mac) to open a local note and Ctrl+S (⌘S on Mac) to download a copy.
+[Tell us what changed](https://github.com/veniameen/gotipe/issues/2) if you tried it on your own task.
+Keep filenames and document text private.
+
 ## Start from a React template
 
 [Try the two notes in your browser](https://veniameen.github.io/gotipe-react-markdown-example/).
@@ -485,10 +500,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/3758caa620998473ff30c0af1bcb18da75efe4e3/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/3758caa620998473ff30c0af1bcb18da75efe4e3/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/b377a3dd68239a802425350b653c5570e1b992f6/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/b377a3dd68239a802425350b653c5570e1b992f6/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/3758caa620998473ff30c0af1bcb18da75efe4e3/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/b377a3dd68239a802425350b653c5570e1b992f6/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
