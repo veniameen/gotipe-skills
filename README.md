@@ -173,8 +173,7 @@ What needed to survive, and what did? Omit document text, names and paths.
 ## Check a Markdown export in Node.js
 
 Use Node.js 24. [Install the skill](#try-it-in-an-existing-project) in the project
-first. Keep the agent in that project and ask it to put the example in a fresh
-subdirectory.
+first. Ask the agent to put the example in a new private folder outside Git.
 
 > Use the gotipe skill to download and verify the
 > [Markdown example](https://gotipe.com/docs/conversion/overview/#convert-markdown-to-pdf-and-docx-in-nodejs).
@@ -185,17 +184,34 @@ subdirectory.
 The second row and the third row should still read EUR 120 and EUR 90.
 Open the first pair to check that the original quote is still there.
 
-For your own UTF-8 note without images, put `My note.md` beside the folder
-you extracted or cloned. Follow the [setup for your download](https://github.com/veniameen/gotipe-node-render-example#export-your-own-markdown-file).
-Run the matching command from inside `markdown-to-pdf-docx`.
+### Export your own proposal
 
-| Download | Command |
-| --- | --- |
-| Standalone exporter ZIP | `npm start -- --input "../My note.md"` |
-| Full Node.js project | `npm start -- --input "../../My note.md"` |
+For the [standalone ZIP](https://gotipe.com/examples/gotipe-markdown-export.zip)
+([checksum](https://gotipe.com/examples/gotipe-markdown-export.zip.sha256)), put a copy of
+your UTF-8 Markdown and a logo beside the extracted folder. For the
+[full Node.js project](https://github.com/veniameen/gotipe-node-render-example#export-a-proposal-with-your-own-logo),
+put them beside the repository folder. Keep the files outside Git.
 
-Check a line from the note in `document.pdf` and `document.docx` in the new
-`review-*` directory. Keep private notes outside the clone.
+For a logo, place `![Logo](./logo.png)` on its own line with a blank line on each side.
+For a [note without images](https://github.com/veniameen/gotipe-node-render-example#export-your-own-markdown-file), skip the logo.
+From `markdown-to-pdf-docx`, run `npm ci --ignore-scripts --no-audit --no-fund` once.
+Then use the command for your download. To keep file contents out of the chat,
+run the command yourself. Keep your shell history private.
+
+| Download | Proposal with a local logo | Note without images |
+| --- | --- | --- |
+| Standalone ZIP | `node with-logo.mjs "../My proposal.md" "../logo.png"` | `node export.mjs --input "../My note.md"` |
+| Full Node.js project | `node with-logo.mjs "../../My proposal.md" "../../logo.png"` | `node export.mjs --input "../../My note.md"` |
+
+Open `document.pdf` and `document.docx` from the same new `review-*` folder.
+Check a line from the note or the logo and the fee. Editing a Word cell won't
+update the PDF. Apply approved changes to the Markdown copy and export again.
+Keep both versions. In the full project you can also
+[compare the attachments with a fresh export](https://github.com/veniameen/gotipe-node-render-example#check-a-pdf-and-docx-before-sending).
+
+[Did the change reach both files?](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Local%20proposal%20export)
+Say which download you used and what happened. This is public.
+Omit file names, attachments, paths, client details and prices.
 
 For Markdown supplied by your application, see the [Node module](skills/gotipe/references/content-and-features.md#markdown-to-pdf-and-docx-in-nodejs)
 and the [server guide](https://gotipe.com/docs/conversion/server/).
@@ -426,10 +442,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/c76db9bf94c1fafa6c4abbd2a17efa1756907d26/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/c76db9bf94c1fafa6c4abbd2a17efa1756907d26/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/cfd36552f842a6f05ab3cac34bc5e041c3b5bc84/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/cfd36552f842a6f05ab3cac34bc5e041c3b5bc84/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/c76db9bf94c1fafa6c4abbd2a17efa1756907d26/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/cfd36552f842a6f05ab3cac34bc5e041c3b5bc84/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
