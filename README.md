@@ -1,7 +1,8 @@
 # GoTipe integration skill
 
 [Check a task in your own Markdown file](#check-a-local-markdown-plan) without
-sending the file to an agent. For two versions of the same note,
+sending the file to an agent. If an agent moved a deadline,
+[check what ended up on disk](#check-a-rebuilt-file). For two versions of the same note,
 [check both edits offline](#check-two-markdown-drafts). Or ask your agent to [change one word without reformatting a Markdown file](#ask-for-a-small-test),
 [undo one edit in a shared React document](#check-whose-edit-undo-removes)
 or [export a quote to PDF and Word](#check-a-markdown-export-in-nodejs).
@@ -80,7 +81,7 @@ Look for source `veniameen/gotipe-skills`, status `tracked` and scope
 
 ## Ask for a small test
 
-> Use the gotipe skill to write a Node.js test with `@gotipe/markdown@0.1.3`.
+> Use the gotipe skill to write a Node.js test with `@gotipe/markdown@0.1.4`.
 > Parse the string `"*   Test the résumé\r\n\r\nStatus: queued.\r\n"` and keep its
 > source snapshot. Change `queued` to `ready` in the parsed paragraph.
 > Compare `serializeMarkdown(revised, snapshot).text` with the expected UTF-8 bytes.
@@ -98,7 +99,7 @@ the dependency in this directory even if the parent is a Node.js project. The
 example edits a copy of the parsed data. Its block indexes apply to this note.
 
 ```sh
-npm install --prefix . --no-save --ignore-scripts --no-audit --no-fund @gotipe/markdown@0.1.3
+npm install --prefix . --no-save --ignore-scripts --no-audit --no-fund @gotipe/markdown@0.1.4
 node --input-type=module <<'JS'
 import assert from "node:assert/strict";
 import { parseMarkdown, serializeMarkdown } from "@gotipe/markdown";
@@ -386,6 +387,31 @@ or [open an integration question](https://github.com/veniameen/gotipe/issues/new
 One sentence about what you tried and what survived on your own file is enough.
 The issue is public. Leave out file names, paths, document text and terminal output.
 
+#### Check a rebuilt file
+
+> I asked the agent to move a deadline from Friday to Monday. The page shows
+> Monday, but the build still produced an extra diff. Can you tell me how to
+> compare the original, my approved draft and the build output locally?
+> Give me a command with placeholders. Leave my files closed.
+
+Try the [three files in the offline ZIP](https://veniameen.github.io/gotipe-react-markdown-example/#check-a-rebuild)
+from the extracted `gotipe-markdown-check` directory.
+
+```sh
+node scripts/check-plan.mjs samples/BEFORE.md --expect samples/DRAFT.md --one-word --summary
+node scripts/check-plan.mjs samples/BEFORE.md --expect samples/DRAFT.md --one-word --saved samples/BUILD.md --summary
+```
+
+The draft passes. The second command reports `REVIEW saved file` and exits
+with code 1. The build advanced a YAML timestamp by one second. The body
+still matches the draft.
+
+For your own check, replace the three paths with separate copies. Check
+the local diff to see which word changed. A single substitution of the wrong
+name can also pass. Look for `PASS saved file` after the three replay checks
+before relying on the output. If the timestamp and word both changed in
+the draft, the single-word check returns `SKIP edit`. No files are modified.
+
 #### Let a local agent run the check
 
 If you want the agent to work on a file you select, try one of these prompts.
@@ -444,10 +470,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/00695403294c6a3e55548fcec50d2ffe49bebcc7/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/00695403294c6a3e55548fcec50d2ffe49bebcc7/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/a5c7966e5cf6b8fa1ac3e6e36fcfb04ffe0d84a9/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/a5c7966e5cf6b8fa1ac3e6e36fcfb04ffe0d84a9/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/00695403294c6a3e55548fcec50d2ffe49bebcc7/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/a5c7966e5cf6b8fa1ac3e6e36fcfb04ffe0d84a9/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
