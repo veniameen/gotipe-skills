@@ -124,8 +124,10 @@ The editor can reuse the original bytes of unchanged blocks
 when the surrounding syntax allows it. Check the diff before overwriting a file,
 especially when editing [Pandoc markup](https://gotipe.com/docs/conversion/markdown/#check-a-pandoc-span-before-saving).
 
-The skill installs instructions. The headless core and framework adapters use the MIT
-license. The ready-made React UI and themes have a [commercial license](https://gotipe.com/docs/resources/licensing/).
+The skill installs instructions. GoTipe is [free under MIT](skills/gotipe/references/packages-and-licensing.md#licensing),
+including the ready-made React editor, themes and AI controls. In existing projects,
+check the lockfile. The first MIT versions of `@gotipe/block-editor`, `@gotipe/theme`
+and `@gotipe/ai-ui` are 0.1.7.
 
 ## Check whose edit Undo removes
 
@@ -442,10 +444,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/cfd36552f842a6f05ab3cac34bc5e041c3b5bc84/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/cfd36552f842a6f05ab3cac34bc5e041c3b5bc84/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/b5d18ab5059d8590a4b6d908a509e05cb4f9f0b3/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/b5d18ab5059d8590a4b6d908a509e05cb4f9f0b3/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/cfd36552f842a6f05ab3cac34bc5e041c3b5bc84/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/b5d18ab5059d8590a4b6d908a509e05cb4f9f0b3/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
