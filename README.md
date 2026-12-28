@@ -469,13 +469,26 @@ Only use copies you choose. Ask the agent to compare the files locally.
 
 ## Open a file in React
 
+[Try the React editor in a desktop browser](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown)
+without installing the skill or signing in. The page starts with a release plan.
+Tick **Review the release notes** and press Ctrl+S (⌘S on Mac). Reopen the downloaded
+`note-copy.md` with Ctrl+O (⌘O). Is the task still checked?
+
+For your own file, use a trusted UTF-8 `.md` file up to 1 MiB. Save a copy and
+compare it with the original locally. The editor skips external images.
+Following a link can open another site.
+
+The ready React UI is free under MIT starting with `@gotipe/block-editor` 0.1.7.
+If an agent quotes older commercial terms, [check the versions in your lockfile](skills/gotipe/references/packages-and-licensing.md#licensing)
+and read the license shipped with each installed package.
+
 Ask your agent to try the [Vite file example](skills/gotipe/references/setup.md#open-and-save-a-markdown-file-in-the-ready-react-editor).
 
 > Use the gotipe skill in a new Vite starter. Open a temporary Markdown file with one
 > unchecked task. Check it and save a copy. Compare both files byte for byte and reopen
 > the download. Did only the space in the checkbox change? Leave my own files alone.
 
-To try it yourself, run `npm run markdown` in the installed
+To run the same example locally, use `npm run markdown` in the installed
 [GitHub starter](https://github.com/veniameen/gotipe/tree/main/examples/vite-react#open-a-markdown-file).
 Use Ctrl+O (⌘O on Mac) to open a local note and Ctrl+S (⌘S on Mac) to download a copy.
 [Tell us what changed](https://github.com/veniameen/gotipe/issues/2) if you tried it on your own task.
