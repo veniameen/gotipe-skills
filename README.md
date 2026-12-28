@@ -444,10 +444,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/b5d18ab5059d8590a4b6d908a509e05cb4f9f0b3/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/b5d18ab5059d8590a4b6d908a509e05cb4f9f0b3/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/00695403294c6a3e55548fcec50d2ffe49bebcc7/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/00695403294c6a3e55548fcec50d2ffe49bebcc7/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/b5d18ab5059d8590a4b6d908a509e05cb4f9f0b3/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/00695403294c6a3e55548fcec50d2ffe49bebcc7/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
