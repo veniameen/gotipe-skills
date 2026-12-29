@@ -1,19 +1,21 @@
 # GoTipe integration skill
 
-[Check a task in your own Markdown file](#check-a-local-markdown-plan) without
-sending the file to an agent. If an agent moved a deadline,
-[check what ended up on disk](#check-a-rebuilt-file). For two versions of the same note,
-[check both edits offline](#check-two-markdown-drafts). Or ask your agent to [change one word without reformatting a Markdown file](#ask-for-a-small-test),
-[undo one edit in a shared React document](#check-whose-edit-undo-removes)
-or [export a quote to PDF and Word](#check-a-markdown-export-in-nodejs).
-The [GoTipe](https://github.com/veniameen/gotipe) skill also covers editor setup
-in React, Vue 3, Svelte and Solid. [Open a local file in the ready React editor](#open-a-file-in-react).
-For an existing Vue file,
-[save and reopen a Markdown copy offline](https://github.com/veniameen/gotipe-vue-headless-example#edit-a-copy-offline)
-using [one HTML file from the demo](https://veniameen.github.io/gotipe-vue-headless-example/#offline).
-Check the [HTML checksum](https://veniameen.github.io/gotipe-vue-headless-example/Open.html.sha256) and open the saved
-`Open.html` on desktop. After saving, select the copy in the same tab to verify the change.
-The source ZIP and terminal preview are optional.
+You can try both examples on desktop before installing the skill.
+
+- [Edit a Markdown file in React](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown).
+  Did an agent move the deadline? Open the updated file, tick one task and
+  [reopen the downloaded copy](#open-a-file-in-react). Check the new date and the task.
+- [Convert Markdown to PDF and editable Word](https://veniameen.github.io/gotipe-node-render-example/).
+  Use **Open file** for a UTF-8 copy up to 64 KiB, or **Load example** for a proposal.
+  Choose **Create both files**. Download both, change EUR 240 to EUR 250 in the
+  sample and export again. Check the revised fee and logo in the PDF and Word table.
+
+The [GoTipe](https://github.com/veniameen/gotipe) integration skill helps an agent
+set up an editor in React, Vue, Svelte or Solid. You can also ask for a
+[one-word edit](#ask-for-a-small-test), [a check after a rebuild](#check-a-rebuilt-file),
+[a local task check](#check-a-local-markdown-plan), [a comparison of two drafts](#check-two-markdown-drafts),
+[a test of collaborative undo](#check-whose-edit-undo-removes) or
+[a repeatable Node.js export](#check-a-markdown-export-in-nodejs).
 
 ## Try it in an existing project
 
@@ -467,6 +469,13 @@ Only use copies you choose. Ask the agent to compare the files locally.
 > unexpected difference is on another line. Keep paths and text private. If the
 > check skips my edit, report the hint and leave the result unverified.
 
+## Edit a copy in Vue
+
+[Download a single HTML file](https://veniameen.github.io/gotipe-vue-headless-example/#offline)
+and check [its checksum](https://veniameen.github.io/gotipe-vue-headless-example/Open.html.sha256).
+Open `Open.html` on desktop to [edit a Markdown copy offline](https://github.com/veniameen/gotipe-vue-headless-example#edit-a-copy-offline).
+After saving, select the copy in the same tab to verify the change.
+
 ## Open a file in React
 
 [Try the React editor in a desktop browser](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown)
@@ -513,10 +522,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/b377a3dd68239a802425350b653c5570e1b992f6/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/b377a3dd68239a802425350b653c5570e1b992f6/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/2d388e43e074e71ca0c8dff306fc7aa53bf9e22e/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/2d388e43e074e71ca0c8dff306fc7aa53bf9e22e/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/b377a3dd68239a802425350b653c5570e1b992f6/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/2d388e43e074e71ca0c8dff306fc7aa53bf9e22e/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
