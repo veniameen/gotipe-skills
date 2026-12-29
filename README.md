@@ -430,6 +430,32 @@ name can also pass. Look for `PASS saved file` after the three replay checks
 before relying on the output. If the timestamp and word both changed in
 the draft, the single-word check returns `SKIP edit`. No files are modified.
 
+#### Check the word you requested
+
+Suppose you asked an agent to move a deadline. Changing Sam to Jo in
+`Ship Friday with Sam.` also passes a one-word check. Decide what should
+change first. Put `1 Friday Monday` on a line in a separate local `CHANGE.txt`.
+The original line number starts at 1 and includes YAML and blank lines.
+The old word must appear exactly once on that line with matching case.
+
+Try the included files from the extracted [checker](#check-a-local-markdown-plan).
+
+```sh
+node scripts/check-plan.mjs samples/FRIDAY.md --expect samples/MONDAY.md --word-plan samples/CHANGE.txt --summary
+```
+
+For your own file, keep the plan independent of the draft. Put the original,
+draft, instruction and actual build output beside the checker directory.
+
+```sh
+node scripts/check-plan.mjs "../ORIGINAL.md" --expect "../DRAFT.md" --word-plan "../CHANGE.txt" --saved "../BUILD.md" --summary
+```
+
+Look for four passes including `PASS planned word` and `PASS saved file`.
+The same plan works with `Due __Friday__ at noon.` on the first line.
+A draft that changes only the name gets `SKIP edit` (exit 2). A later timestamp
+in the build alone gets `REVIEW saved file` (exit 1). Keep the files private.
+
 #### Let a local agent run the check
 
 If you want the agent to work on a file you select, try one of these prompts.
@@ -522,10 +548,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/2d388e43e074e71ca0c8dff306fc7aa53bf9e22e/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/2d388e43e074e71ca0c8dff306fc7aa53bf9e22e/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/9b00f2e302ae930ddc0cce8e01e7353ffe9d47d5/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/9b00f2e302ae930ddc0cce8e01e7353ffe9d47d5/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/2d388e43e074e71ca0c8dff306fc7aa53bf9e22e/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/9b00f2e302ae930ddc0cce8e01e7353ffe9d47d5/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
