@@ -19,8 +19,34 @@ set up an editor in React, Vue, Svelte or Solid. You can also ask for a
 
 ## Try it in an existing project
 
-Choose one installer. Use the root of the project your agent will open.
-The skill adds instructions. You install the editor packages separately.
+Choose one installer. For a single project, run the [GitHub CLI](#github-cli)
+or [npm](#nodejs-and-npm) commands in its root. For GitHub Copilot CLI across
+projects, use the plugin below. Each route supplies the same instructions and
+three references. Install editor packages separately when building an app.
+
+### GitHub Copilot CLI
+
+Review the [skill](skills/gotipe/SKILL.md), [plugin](plugin.json) and
+[GoTipe marketplace](.github/plugin/marketplace.json) before installing.
+Use a single copy if you already have the skill in your project.
+
+```sh
+copilot plugin marketplace add veniameen/gotipe-skills
+copilot plugin install gotipe@gotipe-skills
+copilot plugin list --json
+```
+
+Look for the enabled `gotipe` plugin from `gotipe-skills`. The plugin provides
+instructions only. The offline checker is a separate download with a checksum.
+
+> A release checklist has two tasks named Check the links. I picked the Mobile
+> task on line 4 of the original. Use the gotipe skill to show how to verify
+> that my edited copy ticks just that box. Give me the command without reading
+> or changing my files.
+
+[See the four-line example](https://github.com/openai/codex/discussions/71778).
+If the file changed since you chose line 4, check the heading in the current
+original first. A line number alone cannot identify a task across revisions.
 
 ### GitHub CLI
 

@@ -56,3 +56,23 @@ jobs:
             echo "Update the README source links or sync the skill files with the pinned commit."
             exit 1
           fi
+
+      - name: Check the Copilot plugin and marketplace
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          plugin = json.loads(Path("plugin.json").read_text())
+          market = json.loads(Path(".github/plugin/marketplace.json").read_text())
+          entry, = market["plugins"]
+          if market["name"] != "gotipe-skills" or entry["source"] != "./":
+              raise SystemExit("The marketplace must resolve the plugin at the repository root.")
+          if plugin["name"] != "gotipe" or plugin["license"] != "MIT":
+              raise SystemExit("Check the plugin name and license.")
+          for key in ("name", "version", "description"):
+              if plugin[key] != entry[key]:
+                  raise SystemExit(f"Plugin and marketplace disagree on {key}.")
+          if not Path("skills/gotipe/SKILL.md").is_file():
+              raise SystemExit("The published plugin must contain the gotipe skill.")
+          PY

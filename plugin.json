@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "gotipe",
+  "version": "1.0.0",
+  "description": "Integrate GoTipe editors and check Markdown edits against the original file. Includes workflows for React autosave, local task lists and PDF and Word exports.",
+  "author": {
+    "name": "GoTipe",
+    "url": "https://gotipe.com"
+  },
+  "repository": "https://github.com/veniameen/gotipe-skills",
+  "license": "MIT",
+  "keywords": ["gotipe", "markdown", "react", "block-editor", "autosave", "pdf", "docx"]
+}
