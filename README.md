@@ -19,10 +19,35 @@ set up an editor in React, Vue, Svelte or Solid. You can also ask for a
 
 ## Try it in an existing project
 
-Choose one installer. For a single project, run the [GitHub CLI](#github-cli)
-or [npm](#nodejs-and-npm) commands in its root. For GitHub Copilot CLI across
-projects, use the plugin below. Each route supplies the same instructions and
-three references. Install editor packages separately when building an app.
+For a single project, use [GitHub CLI](#github-cli) or [npm](#nodejs-and-npm)
+in the project root. For a plugin, choose [VS Code](#vs-code) or
+[GitHub Copilot CLI](#github-copilot-cli). One copy is enough. Each route
+provides the same instructions and three references. Install editor packages
+separately when building an app.
+
+### VS Code
+
+[Open the GoTipe plugin installer in VS Code](https://vscode.dev/redirect?url=vscode%3A%2F%2Fchat-plugin%2Finstall%3Fsource%3Dveniameen%252Fgotipe-skills%26plugin%3Dgotipe).
+Check that VS Code shows the `gotipe` plugin from `veniameen/gotipe-skills`.
+Review the [marketplace](.github/plugin/marketplace.json), [manifest](plugin.json)
+and [skill](skills/gotipe/SKILL.md) before you confirm. This plugin contains
+instructions only.
+
+The [desktop link](https://code.visualstudio.com/docs/agent-customization/agent-plugins#_share-and-install-plugins-with-deep-links)
+requires Copilot Agent Host and `chat.plugins.enabled`. If your browser
+stays on the page, use the [Copilot CLI](#github-copilot-cli) in a terminal
+where your organization allows plugins.
+
+Try this in a fresh chat with no private files attached.
+
+> Use the gotipe skill. I have two Markdown files, the original and a copy.
+> One task changed from [ ] to [x]. The owner column of a table may have
+> changed too. Show me how to check both changes locally. Use example paths
+> and leave my files alone.
+
+[Compare two 118-byte files](https://github.com/veniameen/gotipe-react-markdown-example#check-a-table-after-a-task-edit).
+Moving one backslash changes the owner from `Jo` to `Beta | Jo` without
+changing the file size. The intended edit changes only byte 23.
 
 ### GitHub Copilot CLI
 
