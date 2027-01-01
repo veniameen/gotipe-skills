@@ -2,15 +2,15 @@
   "name": "gotipe-skills",
   "owner": { "name": "GoTipe" },
   "metadata": {
-    "description": "GoTipe editor integration and Markdown checks for GitHub Copilot.",
-    "version": "1.0.0"
+    "description": "GoTipe integration and troubleshooting for GitHub Copilot.",
+    "version": "1.0.1"
   },
   "plugins": [
     {
       "name": "gotipe",
       "source": "./",
-      "description": "Integrate GoTipe editors and check Markdown edits against the original file. Includes workflows for React autosave, local task lists and PDF and Word exports.",
-      "version": "1.0.0"
+      "description": "Integrate GoTipe in React, Vue, Svelte or Solid projects. Diagnose GoTipe Markdown saves, editor setup, collaboration and exports in applications using @gotipe packages.",
+      "version": "1.0.1"
     }
   ]
 }

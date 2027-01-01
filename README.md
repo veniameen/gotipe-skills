@@ -1,6 +1,18 @@
 # GoTipe integration skill
 
-Try the editor and export examples before installing the skill.
+Use this skill when you are integrating GoTipe or debugging an app that uses
+`@gotipe` packages. To compare two existing files, start with a local diff.
+You can do this without installing the plugin.
+
+```sh
+diff -u "./original.md" "./saved.md"
+```
+
+If a GoTipe save changed unrelated lines, [test the serializer in your project](skills/gotipe/references/content-and-features.md#isolate-a-save-without-editing).
+It reads one UTF-8 copy and reports whether a save without edits changed any bytes.
+Keep the diff private. It can include the surrounding text.
+
+To try GoTipe before installing the skill, choose an example.
 
 - [Edit a Markdown file in React](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown).
   Did an agent move the deadline? Change one word in the updated file and
@@ -40,7 +52,7 @@ where your organization allows plugins.
 
 Try this in a fresh chat with no private files attached.
 
-> Use the gotipe skill. I have two Markdown files, the original and a copy.
+> My GoTipe app saved a Markdown file. I have the original and the saved copy.
 > One task changed from [ ] to [x]. The owner column of a table may have
 > changed too. Show me how to check both changes locally. Use example paths
 > and leave my files alone.
@@ -604,10 +616,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/4ebf72a6aa49d9ff15ff5b3f5b3453e571f45d90/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/4ebf72a6aa49d9ff15ff5b3f5b3453e571f45d90/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/5ddea0d649ecebed4af702d5d233ebfe8355884e/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/5ddea0d649ecebed4af702d5d233ebfe8355884e/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/4ebf72a6aa49d9ff15ff5b3f5b3453e571f45d90/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/5ddea0d649ecebed4af702d5d233ebfe8355884e/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "gotipe",
-  "version": "1.0.0",
-  "description": "Integrate GoTipe editors and check Markdown edits against the original file. Includes workflows for React autosave, local task lists and PDF and Word exports.",
+  "version": "1.0.1",
+  "description": "Integrate GoTipe in React, Vue, Svelte or Solid projects. Diagnose GoTipe Markdown saves, editor setup, collaboration and exports in applications using @gotipe packages.",
   "author": {
     "name": "GoTipe",
     "url": "https://gotipe.com"
