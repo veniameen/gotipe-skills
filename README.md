@@ -3,8 +3,8 @@
 Try the editor and export examples before installing the skill.
 
 - [Edit a Markdown file in React](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown).
-  Did an agent move the deadline? Open the updated file, tick one task and
-  [reopen the downloaded copy](#open-a-file-in-react). Check the new date and the task.
+  Did an agent move the deadline? Change one word in the updated file and
+  [reopen the downloaded copy](#open-a-file-in-react). Check your edit and the new date.
 - [Convert Markdown to PDF and editable Word](https://veniameen.github.io/gotipe-node-render-example/).
   Use **Open file** for a UTF-8 copy up to 64 KiB, or **Load example** for a proposal.
   Choose **Create both files**. Download both, change EUR 240 to EUR 250 in the
@@ -536,8 +536,10 @@ the sample, then choose **Save a copy**. Use **Open .md** to reopen the download
 `note-copy.md`. Is the task still checked?
 
 To try your own plan, start with **Open .md** and choose a trusted UTF-8 `.md`
-file up to 1 MiB. Change one task, save a copy and compare it with the original
-locally. The editor skips external images. Following a link can open another site.
+file up to 1 MiB. Change a word in a heading or tick a task. Choose **Save a copy**
+at the top, then compare the download with the original locally.
+On desktop, **Ctrl+S** saves a copy without scrolling. On Mac, use **⌘S**.
+The editor skips external images. Following a link can open another site.
 
 How did the edit go? [Choose one answer in Google Forms](https://docs.google.com/forms/d/e/1FAIpQLSd_CdryJMyw_1_iylJK2gUJvXXh-iW1sQ2OmncSuA1cu9CBGg/viewform).
 The answer goes to the GoTipe team. No sign-in, email address or file required.
@@ -577,10 +579,10 @@ After the round trip, only the third string should have changed. Look for
 
 ## Source
 
-The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/f5807eef76047cc946cbcc44b61a5d7424d49f96/.agents/.claude-plugin/plugin.json)
-identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/f5807eef76047cc946cbcc44b61a5d7424d49f96/LICENSE-MIT).
+The [upstream plugin manifest](https://github.com/veniameen/gotipe/blob/56a5b7f1600be95be509fc8f1f13513cb7a0305f/.agents/.claude-plugin/plugin.json)
+identifies the skill as MIT licensed. See the [original license notice](https://github.com/veniameen/gotipe/blob/56a5b7f1600be95be509fc8f1f13513cb7a0305f/LICENSE-MIT).
 
 The [integration skill](skills/gotipe/SKILL.md) and its references come from the
-[GoTipe source tree](https://github.com/veniameen/gotipe/tree/f5807eef76047cc946cbcc44b61a5d7424d49f96/.agents/skills/gotipe).
+[GoTipe source tree](https://github.com/veniameen/gotipe/tree/56a5b7f1600be95be509fc8f1f13513cb7a0305f/.agents/skills/gotipe).
 This repository exposes the same files at the standard `skills/gotipe` path for
 GitHub CLI discovery. File corrections belong in the [main repository](https://github.com/veniameen/gotipe/issues).
